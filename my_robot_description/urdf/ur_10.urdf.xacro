@@ -1,0 +1,352 @@
+<?xml version="1.0" ?>
+<robot name="robot1" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/Base.dae"/>
+            </geometry>
+            <!-- <material name="LightGrey">
+                <color rgba="0.7 0.7 0.7 1.0"/>
+            </material> -->
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/base.stl"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="4.0"/>
+            <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+            <inertia ixx="0.0061063308908" ixy="0.0" ixz="0.0" iyy="0.0061063308908" iyz="0.0" izz="0.01125"/>
+        </inertial>
+    </link>
+
+    <link name="shoulder_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/Shoulder.dae"/>
+            </geometry>
+            <!-- <material name="LightGrey">
+                <color rgba="0.7 0.7 0.7 1.0"/>
+            </material> -->
+            </visual>
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/shoulder.stl"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="7.778"/>
+            <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+            <inertia ixx="0.0314743125769" ixy="0.0" ixz="0.0" iyy="0.0314743125769" iyz="0.0" izz="0.021875625"/>
+        </inertial>
+    </link>
+
+    <link name="upper_arm_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/UpperArm.dae"/>
+            </geometry>
+            <!-- <material name="LightGrey">
+                <color rgba="0.7 0.7 0.7 1.0"/>
+            </material> -->
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/upper_arm.stl"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="12.93"/>
+            <origin rpy="0 0 0" xyz="0.0 0.0 0.306"/>
+            <inertia ixx="0.421753803798" ixy="0.0" ixz="0.0" iyy="0.421753803798" iyz="0.0" izz="0.036365625"/>
+        </inertial>
+    </link>
+
+    <link name="forearm_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/Forearm.dae"/>
+            </geometry>
+            <!-- <material name="LightGrey">
+                <color rgba="0.7 0.7 0.7 1.0"/>
+            </material> -->
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/forearm.stl"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="3.87"/>
+            <origin rpy="0 0 0" xyz="0.0 0.0 0.28615"/>
+            <inertia ixx="0.111069694097" ixy="0.0" ixz="0.0" iyy="0.111069694097" iyz="0.0" izz="0.010884375"/>
+        </inertial>
+    </link>
+
+    <link name="wrist_1_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/Wrist1.dae"/>
+            </geometry>
+            <!-- <material name="LightGrey">
+                <color rgba="0.7 0.7 0.7 1.0"/>
+            </material> -->
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/wrist_1.stl"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="1.96"/>
+            <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+            <inertia ixx="0.0051082479567" ixy="0.0" ixz="0.0" iyy="0.0051082479567" iyz="0.0" izz="0.0055125"/>
+        </inertial>
+    </link>
+
+    <link name="wrist_2_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/Wrist2.dae"/>
+            </geometry>
+            <!-- <material name="LightGrey">
+                <color rgba="0.7 0.7 0.7 1.0"/>
+            </material> -->
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/wrist_2.stl"/>
+            </geometry>
+        </collision>
+            <inertial>
+            <mass value="1.96"/>
+            <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+            <inertia ixx="0.0051082479567" ixy="0.0" ixz="0.0" iyy="0.0051082479567" iyz="0.0" izz="0.0055125"/>
+        </inertial>
+    </link>
+
+    <link name="wrist_3_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/Wrist3.dae"/>
+            </geometry>
+            <!-- <material name="LightGrey">
+                <color rgba="0.7 0.7 0.7 1.0"/>
+            </material> -->
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="package://my_robot_description/meshes/wrist_3.stl"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.202"/>
+            <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+            <inertia ixx="0.000526462289415" ixy="0.0" ixz="0.0" iyy="0.000526462289415" iyz="0.0" izz="0.000568125"/>
+        </inertial>
+    </link>
+
+    <link name="ee_link">
+        <collision>
+            <geometry>
+                <box size="0.01 0.01 0.01"/>
+            </geometry>
+            <origin rpy="0 0 0" xyz="-0.01 0 0"/>
+        </collision>
+    </link>
+
+    <link name="world"/>
+
+    <joint name="shoulder_pan_joint" type="revolute">
+        <parent link="base_link"/>
+        <child link="shoulder_link"/>
+        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.1273"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="330.0" lower="-3.14159265" upper="3.14159265" velocity="2.16"/>
+        <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <joint name="shoulder_lift_joint" type="revolute">
+        <parent link="shoulder_link"/>
+        <child link="upper_arm_link"/>
+        <origin rpy="0.0 1.570796325 0.0" xyz="0.0 0.220941 0.0"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="330.0" lower="3.14159265" upper="6.2831853" velocity="2.16"/>
+        <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <joint name="elbow_joint" type="revolute">
+        <parent link="upper_arm_link"/>
+        <child link="forearm_link"/>
+        <origin rpy="0.0 0.0 0.0" xyz="0.0 -0.1719 0.612"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="150.0" lower="-3.14159265" upper="3.14159265" velocity="3.15"/>
+        <dynamics damping="0.3" friction="0.3"/>
+    </joint>
+
+    <joint name="wrist_1_joint" type="revolute">
+        <parent link="forearm_link"/>
+        <child link="wrist_1_link"/>
+        <origin rpy="0.0 1.570796325 0.0" xyz="0.0 0.0 0.5723"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="54.0" lower="-3.14159265" upper="3.14159265" velocity="3.2"/>
+        <dynamics damping="0.3" friction="0.3"/>
+    </joint>
+
+    <joint name="wrist_2_joint" type="revolute">
+        <parent link="wrist_1_link"/>
+        <child link="wrist_2_link"/>
+        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.1149 0.0"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="54.0" lower="-3.14159265" upper="3.14159265" velocity="3.2"/>
+        <dynamics damping="0.3" friction="0.3"/>
+    </joint>
+
+    <joint name="wrist_3_joint" type="revolute">
+        <parent link="wrist_2_link"/>
+        <child link="wrist_3_link"/>
+        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.1157"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="54.0" lower="-3.14159265" upper="3.14159265" velocity="3.2"/>
+        <dynamics damping="0.3" friction="0.3"/>
+    </joint>
+
+    <joint name="ee_fixed_joint" type="fixed">
+        <parent link="wrist_3_link"/>
+        <child link="ee_link"/>
+        <origin rpy="0.0 0.0 1.570796325" xyz="0.0 0.0922 0.0"/>
+    </joint>
+
+    <joint name="world_joint" type="fixed">
+        <parent link="world"/>
+        <child link="base_link"/>
+        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+    </joint>
+
+    <!-- <gazebo reference="shoulder_link">
+        <visual>
+            <material>
+            <ambient>0 0 0 1</ambient> <diffuse>0.371451 0.371451 0.371451 1</diffuse>
+            <specular>0.25 0.25 0.25 1</specular> </material>
+
+        </visual>
+    </gazebo> -->
+
+    
+
+
+
+    <gazebo>
+        <plugin
+            filename = "gz-sim-joint-state-publisher-system"
+            name = "gz::sim::systems::JointStatePublisher" >
+
+            <joint_name>shoulder_pan_joint</joint_name>
+            <joint_name>shoulder_lift_joint</joint_name>
+            <joint_name>elbow_joint</joint_name>
+            <joint_name>wrist_1_joint</joint_name>
+            <joint_name>wrist_2_joint</joint_name>
+            <joint_name>wrist_3_joint</joint_name>
+            
+            
+        </plugin>
+    </gazebo>
+
+
+    <gazebo>
+        <plugin
+            filename = "gz-sim-joint-position-controller-system"
+            name = "gz::sim::systems::JointPositionController" >
+
+            <joint_name>shoulder_pan_joint</joint_name>
+            <initial_position>0</initial_position>
+            <use_velocity_commands>500.0</use_velocity_commands>
+            <p_gain>1000.0</p_gain>
+            <i_gain>0.01</i_gain>
+            <d_gain>340.0</d_gain>
+            
+        </plugin>
+    </gazebo>  
+
+    <gazebo>
+        <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+            <joint_name>shoulder_pan_joint</joint_name>
+            <initial_velocity>0.0</initial_velocity>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin
+            filename = "gz-sim-joint-position-controller-system"
+            name = "gz::sim::systems::JointPositionController" >
+
+            <joint_name>shoulder_lift_joint</joint_name>
+            <initial_position>4.5</initial_position>
+            <p_gain>2000.0</p_gain>
+            <i_gain>0.1</i_gain>
+            <d_gain>1000.0</d_gain>
+            
+        </plugin>
+    </gazebo>  
+
+    <gazebo>
+        <plugin
+            filename = "gz-sim-joint-position-controller-system"
+            name = "gz::sim::systems::JointPositionController" >
+
+            <joint_name>elbow_joint</joint_name>
+            <initial_position>-1.57</initial_position>
+            <p_gain>500.0</p_gain>
+            <i_gain>0.1</i_gain>
+            <d_gain>100.0</d_gain>
+            
+        </plugin>
+    </gazebo>  
+
+    <gazebo>
+        <plugin
+            filename = "gz-sim-joint-position-controller-system"
+            name = "gz::sim::systems::JointPositionController" >
+
+            <joint_name>wrist_1_joint</joint_name>
+            <initial_position>-3.14</initial_position>
+            <p_gain>500.0</p_gain>
+            <i_gain>0.1</i_gain>
+            <d_gain>100.0</d_gain>
+            
+        </plugin>
+    </gazebo>  
+
+    <gazebo>
+        <plugin
+            filename = "gz-sim-joint-position-controller-system"
+            name = "gz::sim::systems::JointPositionController" >
+
+            <joint_name>wrist_2_joint</joint_name>
+            <initial_position>-1.57</initial_position>
+            <p_gain>500.0</p_gain>
+            <i_gain>0.1</i_gain>
+            <d_gain>100.0</d_gain>
+            
+        </plugin>
+    </gazebo> 
+
+    <gazebo>
+        <plugin
+            filename = "gz-sim-joint-position-controller-system"
+            name = "gz::sim::systems::JointPositionController" >
+
+            <joint_name>wrist_3_joint</joint_name>
+            <initial_position>0</initial_position>
+            <p_gain>500.0</p_gain>
+            <i_gain>0.1</i_gain>
+            <d_gain>100.0</d_gain>
+            
+        </plugin>
+    </gazebo> 
+
+</robot>
+
+
